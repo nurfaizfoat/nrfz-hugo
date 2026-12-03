@@ -1098,3 +1098,90 @@ a.navbar-item,
 .writing-back:hover {
   color: $color-active;
 }
+
+// Comparison tables inside Writing articles.
+// Raw HTML tables use .table-wrap + table.compare-table; markdown tables get
+// the same look through .writing-body table.
+.writing-body {
+  .table-wrap {
+    margin: 1.6rem 0 1.9rem;
+    overflow-x: auto;
+    border: 1px solid rgba(64, 70, 84, 0.16);
+    border-radius: 10px;
+    background: #fffdf8;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table,
+  table.compare-table {
+    width: 100%;
+    min-width: 620px;
+    margin: 0;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    color: $color-text;
+  }
+
+  .table-wrap > table {
+    min-width: 620px;
+  }
+
+  table caption {
+    caption-side: top;
+    padding: 0.9rem 1rem 0.15rem;
+    text-align: left;
+    font-family: $font-secondary;
+    font-size: 1.02rem;
+    color: $color-text;
+  }
+
+  table th,
+  table td {
+    padding: 0.72rem 0.95rem;
+    border-bottom: 1px solid rgba(64, 70, 84, 0.12);
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  table thead th {
+    background: #f4efe6;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #6b7280;
+    white-space: nowrap;
+  }
+
+  table tbody tr:nth-child(even) {
+    background: #fbf7f0;
+  }
+
+  table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  table td:first-child,
+  table th:first-child {
+    font-weight: 600;
+    color: $color-text;
+  }
+
+  table .t-ok {
+    color: #1f7a4d;
+    -webkit-text-fill-color: #1f7a4d;
+    font-weight: 600;
+  }
+
+  table .t-err {
+    color: #a53b3b;
+    -webkit-text-fill-color: #a53b3b;
+  }
+
+  .table-note {
+    margin: -1.1rem 0 1.7rem;
+    font-size: 0.85rem;
+    color: #6b7280;
+  }
+}

@@ -277,29 +277,99 @@ Now `voxtype-stt-mode scicom` and `voxtype-stt-mode local` are the whole interfa
 
 ## What it sounds like
 
-I tested on three Malay clips generated with edge-tts, because I wanted the same audio through every model. This is a smoke test, not a benchmark: a formal sentence, a Malay/English mix, and something colloquial.
+I recorded three Malay clips with edge-tts so every model heard exactly the same audio: a formal sentence, a Malay/English mix, and something colloquial. This is a smoke test, not a benchmark.
 
-| Clip | Malaysian Whisper small v2 | Scicom Transducer | Scicom CTC |
-| --- | --- | --- | --- |
-| Formal Malay | Perfect | Perfect | "Basa Malaysia" |
-| Mixed BM/EN | "Kita kena **semit ripu** tu..." | "Kita kena **submit report** tu..." | "**reportut** tu..." |
-| Colloquial | "pukul **8** ... **kat** kedai" | "pukul **lapan** ... **kad** kedai" | "...depan **of**" |
+<div class="table-wrap">
+<table class="compare-table">
+  <caption>Transcript quality on the same three clips</caption>
+  <thead>
+    <tr>
+      <th scope="col">Clip</th>
+      <th scope="col">Malaysian Whisper small v2</th>
+      <th scope="col">Scicom Transducer</th>
+      <th scope="col">Scicom CTC</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Formal Malay</td>
+      <td><span class="t-ok">Perfect</span></td>
+      <td><span class="t-ok">Perfect</span></td>
+      <td><span class="t-err">"Basa Malaysia"</span></td>
+    </tr>
+    <tr>
+      <td>Mixed BM/EN</td>
+      <td><span class="t-err">"semit ripu"</span></td>
+      <td><span class="t-ok">"submit report"</span></td>
+      <td><span class="t-err">"reportut"</span></td>
+    </tr>
+    <tr>
+      <td>Colloquial</td>
+      <td>"pukul <strong>8</strong> ... <strong>kat</strong> kedai"</td>
+      <td>"pukul <strong>lapan</strong> ... <strong>kad</strong> kedai"</td>
+      <td><span class="t-err">"...depan <strong>of</strong>"</span></td>
+    </tr>
+  </tbody>
+</table>
+</div>
 
-The mixed clip is the clearest difference. Whisper small heard English loanwords as Malay syllables. The transducer kept "submit report" and still punctuated the sentence. The CTC model was in between on the easy clip and worse on the hard ones, which is what a 13.9 WER versus 9.6 predicts.
+<p class="table-note">Green marks the phrase the speaker actually said; red marks a misheard version. Bold words are the ones that differ between models.</p>
+
+The mixed clip is the clearest difference. Whisper small heard English loanwords as Malay syllables and produced "semit ripu" where the speaker said "submit report". The transducer kept the English phrase and still punctuated the sentence. The CTC model sat in between on the easy clip and fell apart on the harder ones, which is what a 13.9 WER versus 9.6 predicts.
 
 Both models have small spelling quirks on very colloquial speech. Whisper wrote "kat" correctly once; Scicom wrote "kad". Neither is perfect, and that is fine.
 
 ## Speed, size and memory
 
-These numbers are from the same laptop, same clips, CPU only:
+These numbers are from the same laptop, same clips, CPU only.
 
-| | Malaysian Whisper small v2 | Scicom Transducer | Scicom CTC |
-| --- | --- | --- | --- |
-| Model file | 465 MB (GGML) | 54 MB (ONNX int8) | 47 MB (ONNX int8) |
-| Published benchmark WER | 13.6 | 9.6 | 13.9 |
-| Runtime | whisper.cpp | sherpa-onnx (CPU) | sherpa-onnx (CPU) |
-| 8.3 s clip | ~2.1 s | ~0.17 s | ~0.1 s |
-| Memory while loaded | ~500 MB (daemon) | 210 MB (service) | 210 MB (service) |
+<div class="table-wrap">
+<table class="compare-table">
+  <caption>Model size and what it does on this machine</caption>
+  <thead>
+    <tr>
+      <th scope="col"></th>
+      <th scope="col">Malaysian Whisper small v2</th>
+      <th scope="col">Scicom Transducer</th>
+      <th scope="col">Scicom CTC</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Model file</td>
+      <td>465 MB (GGML)</td>
+      <td><span class="t-ok">54 MB (ONNX int8)</span></td>
+      <td><span class="t-ok">47 MB (ONNX int8)</span></td>
+    </tr>
+    <tr>
+      <td>Published benchmark WER</td>
+      <td>13.6</td>
+      <td><span class="t-ok">9.6</span></td>
+      <td>13.9</td>
+    </tr>
+    <tr>
+      <td>Runtime</td>
+      <td>whisper.cpp</td>
+      <td>sherpa-onnx (CPU)</td>
+      <td>sherpa-onnx (CPU)</td>
+    </tr>
+    <tr>
+      <td>8.3 s clip</td>
+      <td>~2.1 s</td>
+      <td><span class="t-ok">~0.17 s</span></td>
+      <td><span class="t-ok">~0.1 s</span></td>
+    </tr>
+    <tr>
+      <td>Memory while loaded</td>
+      <td>~500 MB (daemon)</td>
+      <td><span class="t-ok">210 MB (service)</span></td>
+      <td>210 MB (service)</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p class="table-note">Memory is resident memory with one model loaded; the Scicom service grows to about 455 MB when both variants are cached. Timings are wall-clock for a warm request, including WAV decoding and JSON handling.</p>
 
 The transducer is roughly ten times faster and a third of the memory, and it is more accurate on Malaysian speech. The CTC variant is faster again, but the accuracy drop is visible on real sentences, so I would only choose it for constrained hardware.
 

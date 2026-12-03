@@ -18,3 +18,9 @@ target = 'assets/images'
   changefreq = "monthly"
   priority = 0.5
   filename = "sitemap.xml"
+
+# Writing articles use hand-built HTML tables (captions, scroll wrappers).
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
