@@ -17,10 +17,30 @@ I had to try it. This is how I got it running fully local inside Voxtype, withou
 
 ## What Scicom actually shipped
 
-The release is one Zipformer encoder with two different heads:
+The release is one Zipformer encoder with two different heads, both shipped as 8-bit ONNX and meant to run through [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx).
 
-- **Transducer**: 41.7M parameters, 54.4 MB in 8-bit ONNX, 21x real time on one CPU thread, WER 9.6 on their Malaysian benchmark.
-- **CTC**: 36.8M parameters, 46.6 MB, 28x real time, WER 13.9.
+<div class="table-wrap">
+<table class="compare-table">
+  <caption>Two heads, one encoder (Scicom's published numbers)</caption>
+  <thead>
+    <tr>
+      <th scope="col"></th>
+      <th scope="col">Transducer</th>
+      <th scope="col">CTC</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Parameters</td><td>41.7M</td><td>36.8M</td></tr>
+    <tr><td>Model size (int8 ONNX)</td><td>54.4 MB</td><td><span class="t-ok">46.6 MB</span></td></tr>
+    <tr><td>Speed, one CPU thread</td><td>21x real time</td><td><span class="t-ok">28x real time</span></td></tr>
+    <tr><td>Malaysian benchmark WER</td><td><span class="t-ok">9.6</span></td><td>13.9</td></tr>
+    <tr><td>What it adds</td><td>Prediction network and joiner (a small built-in language model)</td><td>Frame-wise head with a blank token</td></tr>
+    <tr><td>Best for</td><td>Accuracy</td><td>Speed and size</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p class="table-note">Both variants share the same Zipformer encoder; only the head changes.</p>
 
 "Transducer" is a speech model with a small language model built in. It has an encoder that listens, a prediction network that anticipates the next token, and a joiner that combines both. CTC skips the prediction network: it maps audio frames straight to characters, using a blank token for gaps. That makes CTC smaller and faster, but less accurate. Scicom measured a 4.3-point WER gap between the two heads on the same encoder, which matches what I saw.
 
@@ -30,13 +50,39 @@ The models ship as ONNX, run through [sherpa-onnx](https://github.com/k2-fsa/she
 
 Voxtype 1.1.1 supports Whisper, Parakeet, Moonshine, SenseVoice, Paraformer, Dolphin, Omnilingual, Cohere, OpenVINO and Soniox. None of those engines loads a Zipformer transducer in the format Scicom publishes.
 
-Converting the model to Whisper is not a file-format problem; it is an architecture problem. Whisper is an encoder-decoder Transformer with its own mel frontend, a 151k-token vocabulary and timestamp tokens. The Scicom model is a Zipformer with a CTC or transducer head and a 6,877-token vocabulary. You cannot map those weights onto each other by renaming tensors. The realistic options are:
+Converting the model to Whisper is not a file-format problem; it is an architecture problem. Whisper is an encoder-decoder Transformer with its own mel frontend, a 151k-token vocabulary and timestamp tokens. The Scicom model is a Zipformer with a CTC or transducer head and a 6,877-token vocabulary. You cannot map those weights onto each other by renaming tensors.
 
-1. Patch one of Voxtype's ONNX engines (the Dolphin CTC engine is the closest) to accept Scicom's tensor names and CMVN metadata.
-2. Train a new Whisper model on Scicom's transcripts, which is how the Malaysian Whisper models were made in the first place.
-3. Run Scicom as a local server and let Voxtype talk to it through its `remote` mode.
+<div class="table-wrap">
+<table class="compare-table">
+  <caption>Getting a Zipformer model into Voxtype</caption>
+  <thead>
+    <tr>
+      <th scope="col">Option</th>
+      <th scope="col">What it involves</th>
+      <th scope="col">Verdict</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Convert the weights to Whisper</td>
+      <td>A different architecture, frontend, vocabulary and decoder. There is no weight mapping.</td>
+      <td>Not a conversion. Only retraining or distillation.</td>
+    </tr>
+    <tr>
+      <td>Patch a Voxtype ONNX engine</td>
+      <td>The Dolphin CTC engine is closest: rename <code>log_probs</code> to <code>lob_probs</code>, add CMVN metadata, match input names.</td>
+      <td>Fragile. Depends on undocumented engine internals.</td>
+    </tr>
+    <tr>
+      <td>Run it as a local server</td>
+      <td>A small FastAPI service exposing an OpenAI-compatible endpoint; Voxtype's remote mode sends audio to <code>127.0.0.1</code>.</td>
+      <td><span class="t-ok">Chosen</span></td>
+    </tr>
+  </tbody>
+</table>
+</div>
 
-I picked option three. Voxtype's `whisper.mode = "remote"` sends audio to any OpenAI-compatible transcription endpoint. The endpoint can be `127.0.0.1`, which means nothing leaves the laptop, no API key is involved, and the existing Vulkan/Whisper binary keeps working. The only new piece is a small FastAPI service.
+I picked the third option. Voxtype's `whisper.mode = "remote"` sends audio to any OpenAI-compatible transcription endpoint. The endpoint can be `127.0.0.1`, which means nothing leaves the laptop, no API key is involved, and the existing Vulkan/Whisper binary keeps working. The only new piece is a small FastAPI service.
 
 The trade-off is honest: this is not a native engine. You are running a second process, and dictation depends on it being alive. In exchange, you get the most accurate Scicom variant without touching Voxtype's internals.
 
