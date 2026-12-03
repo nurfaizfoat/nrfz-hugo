@@ -14,11 +14,11 @@
     {{- $bulma := $bulmaCss | postCSS | resources.Minify | resources.PostProcess }}  
     <link rel="stylesheet" type="text/css" href="{{ $bulma.RelPermalink }}">  
 {{- else }}  
-    {{- $bulma := $bulmaCss | resources.Minify }}  
+    {{- $bulma := $bulmaCss | resources.Minify | resources.Fingerprint "sha256" }}  
     <link rel="stylesheet" type="text/css" href="{{ $bulma.RelPermalink }}">  
 {{- end }}  
 
-{{- $overrides := $overridesScss | resources.ExecuteAsTemplate "_overrides.scss" . | css.Sass $options | resources.Minify }}  
+{{- $overrides := $overridesScss | resources.ExecuteAsTemplate "_overrides.scss" . | css.Sass $options | resources.Minify | resources.Fingerprint "sha256" }}  
 <link rel="stylesheet" type="text/css" href="{{ $overrides.RelPermalink }}">
 
 {{ $imgHover := resources.Get "js/imgHover.js" | resources.Minify | resources.Fingerprint }}  
