@@ -20,7 +20,7 @@ lessons:
     text: "Revenue is only half the picture. Time, energy, and what the business leaves for your family matter just as much when deciding whether to carry on."
 ---
 
-## A side quest I didn't plan for
+## A side quest I did not plan for
 
 Most side projects start with a free weekend and a fun idea. Mine started because I got retrenched, schools were closed, and the bills kept coming.
 
