@@ -9,113 +9,111 @@ type: "mrumpan_case_study"
 heading_anchors: false
 lessons:
   - title: "Go-to-market strategy"
-    text: "Start with a specific customer and a clear reason to buy. A broader catalogue can wait until the first offer earns its place."
+    text: "Start with one clear customer and a real reason for them to buy. You can always add more products once the first ones actually move."
   - title: "Distribution"
-    text: "Make the path from discovery to purchase easy to follow. Interest only becomes useful when people know where and how to get the product."
+    text: "Make it obvious where to buy. Even if people like your content, they will scroll past if the link or shop is hard to find."
   - title: "Social media marketing"
-    text: "Give people something useful to watch or learn. A clear explanation builds more trust than another sales message."
+    text: "Show something useful before asking for a sale. Explaining how things work builds way more trust than another promo post."
   - title: "Video & post-production"
-    text: "Treat editing as part of the explanation. Pacing, sequence and clarity help people understand what matters next."
+    text: "Editing is part of explaining. Good pacing and a clear sequence keep people watching long enough to get the point."
   - title: "Business judgement"
-    text: "Look beyond revenue. Effort, timing and the family life a business supports are part of deciding whether to keep going."
+    text: "Revenue is only half the picture. Time, energy, and what the business leaves for your family matter just as much when deciding whether to carry on."
 ---
 
-## A side quest I did not quite choose
+## A side quest I didn't plan for
 
-Some side projects begin with a spare weekend and a bright idea. This one began with retrenchment, closed schools, and bills that had not received the memo.
+Most side projects start with a free weekend and a fun idea. Mine started because I got retrenched, schools were closed, and the bills kept coming.
 
-In the early days of COVID-19, I lost my job. My other half was working as a frontliner, while the kids were at home because schools were closed. I needed to earn a living, but I also needed to be there for them. Finding another job was only one part of the problem; finding a way to make work fit our family was the other.
+Early in COVID-19, I lost my job. My partner was working as a frontliner, so someone had to stay home with the kids while schools were shut. I needed income, sure, but I also needed to be around for them. Taking a normal office job somewhere else was going to make things tough at home, so I had to figure out something I could run from the house.
 
-MR. UMPAN became my answer. A small Malaysian fishing-tackle brand, started with **RM500**, and a fairly simple ambition: keep the bills paid without being far from the kids.
+That's how MR. UMPAN started. It was a small Malaysian fishing-tackle brand I kicked off with **RM500** and a pretty straightforward goal: pay the bills without leaving the kids on their own.
 
-It was not the grand entrepreneurial entrance I might have imagined. It was a practical decision, made in an impractical year.
+## RM500, and wearing every hat
 
-## RM500, and a much bigger job description
+With RM500, you don't get to stock a full tackle shop. I had to pick a few things anglers actually needed, give them a good reason to buy from a new brand, and pack everything from home.
 
-With a budget that small, I could not afford to build a business around everything an angler might ever need. I had to find a few useful products, give people a clear reason to try them, and make the whole thing manageable from home.
+Before long, I was doing way more than designing a logo or putting up product photos. I had to figure out the product mix, branding, go-to-market, distribution, social media, filming, and video editing myself. Whenever something needed doing, I was the only person around to do it.
 
-My role quickly grew beyond designing a logo or making a nice product listing. I was working across the offer itself, branding, go-to-market strategy, distribution, social media, video editing and post-production. There was no handoff to another department. Usually, the next department was still me.
+Working that way changes how you look at design. A product can look great on screen and still flop if it's hard to explain, awkward to ship, or priced wrong for the people buying it. Every choice had to make sense for a real customer, on a very tight budget.
 
-That changed the way I thought about design. A product could look good and still be difficult to explain, awkward to sell, or simply wrong for the moment. Every decision had to work for an actual customer while staying within a very small budget.
+## Three products that stuck
 
-## Three products that found their place
-
-The best sellers were not complicated inventions. They were useful answers to familiar fishing problems.
+None of our best sellers were clever new inventions. They were just practical fixes for things anglers deal with all the time.
 
 {{< case-product title="Dedak Rohu" src="images/mrumpan_dedak_rohu.jpg" alt="MR. UMPAN kraft bait packs, including Dedak Rohu and Dedak Lampam" caption="Branded bait packaging from the Facebook archive." source="https://www.facebook.com/misterumpan/photos/dedak-rohu-dan-dedak-lampam-sentiasa-dan-masih-lagi-dijual-setiap-1-hingga-ke-2-/740664291393791/" >}}
-A bait offering for anglers targeting rohu. The challenge was not just to show a bag of bait, but to help someone picture using it: the fishing setup, the technique, and the possibility of a good session at the water.
+Bait for anglers chasing rohu. Showing a bag of bait on its own is pretty boring, so I focused on helping people picture using it—the rig, the spot, and what a good session by the pond actually looks like.
 
-That made practical fishing content a natural part of the product story. Rather than relying only on a sales pitch, I could let people see the brand in the world it belonged to.
+Sharing real fishing trips made it much easier to talk about the bait naturally, without sounding like a hard sell.
 {{< /case-product >}}
 
 {{< case-product title="Pengasah Mata Kail" src="images/mrumpan_hook_sharpener.jpg" alt="MR. UMPAN red retractable hook sharpener on yellow product-launch artwork" caption="The retractable sharpener and its launch artwork." source="https://www.facebook.com/misterumpan/videos/547757946598749/" >}}
-A portable, retractable hook sharpener. A small tool with a straightforward purpose: keeping the hook sharp enough to do its job.
+A small, retractable hook sharpener. Simple tool, simple job: keep your hooks sharp.
 
-The marketing had to make an easily overlooked problem visible. A dull hook may seem unimportant until a fish gets away. The product gave me a chance to turn that familiar frustration into a short, clear explanation.
+Most anglers don't think twice about a dull hook until a fish throws it. Once you point that out in a short video, people immediately get why it's worth keeping one in their tackle box.
 {{< /case-product >}}
 
 {{< case-product title="Set Kombo Grease 3 IN 1" src="images/mrumpan_grease3in1.jpg" alt="MR. UMPAN reel grease tins and lubricant bottles arranged together" caption="The grease and lubricant range behind the maintenance bundle." >}}
-A reel-maintenance bundle. Here, the job was to connect the products to a routine: looking after the equipment an angler already owned.
+A reel-maintenance set. With this one, the goal was to tie the products to a habit—taking care of the reels anglers already spent good money on.
 
-The reel-servicing videos made room for a longer explanation. People could see the process, follow the steps, and understand where grease and lubricant fitted in. The product and the content supported each other, instead of competing for attention.
+Longer reel-servicing videos worked really well here. Viewers could follow the tear-down step by step and see exactly where each grease or oil went, then grab the combo if they wanted to do it themselves.
 {{< /case-product >}}
 
 ## Show the work, then make it easy to buy
 
-My go-to-market approach was to bring the product explanation closer to the customer. Facebook and Instagram carried the brand's social content; YouTube gave the fishing sessions and servicing guides more room to breathe. Shopee provided a route from interest to purchase.
+My whole approach was to show how the products worked in real life, right where anglers were already hanging out. Facebook and Instagram handled the shorter posts and updates, while YouTube gave me space for full pond sessions and reel-servicing guides. When someone wanted to buy, Shopee made checkout easy.
 
-The public archive still shows that journey. A hook-sharpener launch post points viewers towards Shopee and selected fishing shops. A reel-servicing video walks through the work, then links to the 3-in-1 combo. These were not separate exercises in “content” and “commerce.” They were different parts of the same conversation.
+You can still see that in the old posts. A hook-sharpener clip points straight to Shopee and a few partner fishing shops. A reel-servicing video walks through the whole clean-up, then drops the link to the 3-in-1 combo. Content and sales fed into each other.
 
-Distribution taught me something just as useful: attention is only the beginning. People also need to know where to get the product and what they are getting. A video might earn curiosity, but the offer and the route to purchase still had to make sense.
+Distribution also taught me something early on: views don't pay the bills if people don't know where to click. A video might get someone curious, but the offer and the path to buy still had to be dead simple.
 
 {{< case-video provider="facebook" id="1023105251669568" poster="images/mrumpan_sharpener_story.jpg" title="Why keep your hooks sharp?" caption="A Facebook explainer connects the familiar frustration of losing a fish to the purpose of a portable hook sharpener." >}}
 
-## Learning to tell a useful story
+## Learning to edit along the way
 
-I learnt video editing and post-production because the business needed them. Fishing footage, product demonstrations and reel servicing each asked for a different rhythm. A short launch needed to get to the point; a servicing guide needed to stay clear long enough for someone to follow along.
+I picked up video editing and post-production simply because I had to. Pond footage, quick product promos, and full reel teardowns all needed a different pace. A launch clip had to hook people in a few seconds; a servicing tutorial had to slow down enough so someone could actually follow along at their workbench.
 
-It was a different kind of design work, but the underlying question was familiar: what does this person need to understand next?
+Even though it was video instead of UI, the thinking felt familiar: what does the person watching need to see next so they don't get lost?
 
-The videos below are from the Mister Umpan channel. One takes the brand out to the fishing pond; the other stays with the detail of maintaining a reel. Together, they show the range of content that sat around the products.
+Here are two videos from the Mister Umpan channel. One is out at the pond; the other is a full reel service at the desk. Together, they give a good sense of what the channel was about.
 
 {{< case-videos >}}
 {{< case-video provider="youtube" id="2o8OVPobCiY" poster="images/mrumpan_rohu_video.jpg" title="3 Jam Menggasak Rohu at Ulu Yam Heritage" caption="A rohu fishing session and pond tour from the Mister Umpan channel." >}}
 {{< case-video provider="youtube" id="J_yVXfbVA98" poster="images/mrumpan_reel_service.jpg" title="Full Service for the Daiwa Exceler 4000" caption="A full reel-servicing guide: practical, longer-form content alongside the maintenance products." >}}
 {{< /case-videos >}}
 
-## A modest business, with a meaningful job to do
+## Small numbers, real impact
 
-During **2020–2023**, MR. UMPAN generated around **RM55,000 in cumulative retail sales**. That is sales over the period, not profit, and not a monthly revenue figure.
+Between **2020 and 2023**, MR. UMPAN did around **RM55,000 in cumulative retail sales**. Just to be clear, that's total sales over those years—not profit, and definitely not monthly revenue.
 
-It was a small business. But small does not mean insignificant when it is helping you navigate a difficult season of family life. What began with RM500 had become something people were willing to buy, and a way for me to keep working while staying close to the kids.
+On paper, it's a modest number. At home, though, it meant a lot. Turning RM500 into products people genuinely wanted helped keep us afloat and let me be there for my kids when we needed it most.
 
-I do not look back at it as a neat growth chart. I remember it as a real business, with real responsibilities, built around a life that could not be put on pause.
+I don't look back on it as some startup hockey-stick story. It was a real, scrappy little business built around a family that couldn't wait for things to go back to normal.
 
-## When the world reopened, the rhythm changed
+## When things reopened, demand slowed down
 
-As sectors reopened and everyday routines returned, the conditions around the business changed too. In my experience, customers had less spare time for their hobbies, and spending felt more cautious. Sales gradually dwindled.
+Once lockdowns lifted and people went back to their usual routines, the market shifted. From what I saw, anglers had less free time to fish and were a lot more careful with their spending. Orders started tapering off.
 
-Malaysia's loan moratoriums are part of that background, although they were not one continuous nationwide pause. The initial automatic six-month moratorium began in April 2020 and ended on **30 September 2020**, followed by targeted repayment assistance. In July 2021, the PEMULIH package introduced another **six-month moratorium that eligible borrowers could opt into**, with applications opening on 7 July.
+Malaysia's loan moratoriums were part of that backdrop too. The first automatic six-month moratorium ran from April 2020 until **30 September 2020**, before shifting to targeted assistance. Later, in July 2021, PEMULIH brought in another **six-month opt-in moratorium** with applications opening on 7 July.
 
-These measures offered temporary breathing room; they did not remove the repayments altogether. As repayment commitments returned for borrowers, there was less room in some household budgets for optional purchases. I understood the quieter sales in this context, without attributing every lost order to a single policy change.
+Those reliefs gave households some breathing room, though the loans didn't disappear. Once monthly repayments kicked back in, a lot of folks naturally had less spare cash for hobbies. That's just how I read the slowdown from my side of the counter, rather than blaming one single policy.
 
-By **early 2025**, I decided to close the book on MR. UMPAN. It was a difficult decision, but keeping a chapter open is not always the same as moving forward.
+By **early 2025**, I decided to shut MR. UMPAN down. Walking away was tough, especially after putting so much into it, but forcing something to stay open past its time doesn't help anyone.
 
-## What I took with me
+## What stayed with me
 
-This was one of the toughest episodes of my adult life. In many ways, it felt harder than working in someone else's company. The responsibility did not stop at making the work good; it extended to making the business work at all.
+Running MR. UMPAN was one of the hardest stretches of my adult life—honestly tougher than working a regular job. When it's your own name on the box, the work doesn't end when the design looks nice; you're on the hook for making the whole thing survive.
 
-Five lessons stayed with me, and still shape how I approach my work today.
+Five lessons stuck with me from those years, and I still lean on them in my work today.
 
 {{< case-lessons >}}
 
-MR. UMPAN did not become a forever business. It helped me through a season when I needed a way forward, and taught me what it feels like to build with very little room for error.
+MR. UMPAN was never meant to run forever. It got me through a rough patch when I needed a way forward, and taught me what it takes to build something with almost zero margin for error.
 
-That is a chapter I can close with respect. The shop is closed; the lessons are still very much at work.
+I'm glad I did it, and I'm okay with closing it. The shop is gone, but what I learnt from it is still very much with me.
 
 ## Sources & the public archive
 
-The family story, RM500 starting capital, approximate RM55,000 sales total and early-2025 closure are my own account. The links below provide context for Malaysia's repayment relief and examples of the brand's public work.
+The family context, RM500 starting capital, rough RM55,000 sales figure, and early-2025 closure are from my own records. The links below cover Malaysia's loan-moratorium timeline and some of the brand's public posts.
 
 {{< case-sources >}}
 - [Ministry of Finance: extension of the moratorium and targeted bank assistance, 29 July 2020 ↗](https://www.mof.gov.my/portal/ms/berita/siaran-media/lanjutan-moratorium-bantuan-bank-bersasar)
@@ -126,4 +124,4 @@ The family story, RM500 starting capital, approximate RM55,000 sales total and e
 - [MR. UMPAN on YouTube ↗](https://www.youtube.com/@misterumpan1131)
 {{< /case-sources >}}
 
-This is an archive of a completed business, rather than an invitation to place new orders.
+*Note: MR. UMPAN is closed. This page is just an archive of the project, not an active store.*
