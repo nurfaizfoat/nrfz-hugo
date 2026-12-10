@@ -28,6 +28,8 @@ Early in COVID-19, I lost my job. My partner was working as a frontliner, so som
 
 That's how MR. UMPAN started. It was a small Malaysian fishing-tackle brand I kicked off with **RM500** and a pretty straightforward goal: pay the bills without leaving the kids on their own.
 
+Why fishing? It was actually my favourite childhood pastime. I fished all the time back in primary school, before boarding school and college pulled me away from it. Coming back to it years later, that's really what I wanted MR. UMPAN to stand for: a simple, fun way to spend a weekend outdoors with your kids and family.
+
 ## RM500, and wearing every hat
 
 With RM500, you don't get to stock a full tackle shop. I had to pick a few things anglers actually needed, give them a good reason to buy from a new brand, and pack everything from home.
