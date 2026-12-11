@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Papankunci — On-Device Malay &amp; English Voice Keyboard for Android</title>
+  <meta name="description" content="An open-source Android keyboard that types what you say in Malaysian Malay/English code-switching, 100% offline on your phone via sherpa-onnx." />
+  <meta property="og:title" content="Papankunci — On-Device Malay/English Voice Keyboard" />
+  <meta property="og:description" content="Speak Malay, English, or Manglish. Transcribed 100% offline on your Android phone with curated local speech models." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://papankunci.nurfaizfoat.com/" />
+  <meta property="og:image" content="https://papankunci.nurfaizfoat.com/assets/og-poster.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Papankunci — On-Device Malay/English Voice Keyboard" />
+  <meta name="twitter:description" content="Speak Malay, English, or Manglish. Transcribed 100% offline on your Android phone." />
+  <meta name="twitter:image" content="https://papankunci.nurfaizfoat.com/assets/og-poster.png" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#" class="brand" aria-label="Papankunci Home">
+        <img src="./assets/icon.png" alt="Papankunci keycap icon" class="brand-icon" width="38" height="38" />
+        <span class="brand-name">Papankunci</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#use-cases">Use Cases</a>
+        <a href="#models">Local Models</a>
+        <a href="#ai-polish">AI Polish</a>
+        <a href="#install">Install</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle light and dark theme" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <a href="https://github.com/nurfaizfoat/papankunci" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            On-Device Voice Keyboard · Open Source
+          </p>
+
+          <h1>
+            Speak Malay, English, or Manglish.
+            <span class="hero-accent text-gradient">Typed offline on your phone.</span>
+          </h1>
+
+          <p class="hero-lead">
+            A fast, familiar Android keyboard with local speech recognition built into the top bar. Powered by sherpa-onnx, so no audio ever leaves your device.
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://github.com/nurfaizfoat/papankunci/raw/main/releases/papankunci-v0.1.0-debug.apk" class="btn btn-primary btn-lg">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download APK</span>
+            </a>
+            <a href="https://github.com/nurfaizfoat/papankunci" target="_blank" rel="noopener" class="hero-link">
+              <span>View on GitHub</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="hero-footnote">
+            <p class="cta-meta">v0.1.0 · 58 MB · Android 11+ (ARM64 &amp; ARMv7) · Apache-2.0</p>
+
+            <div class="store-row" aria-label="App stores coming soon">
+              <span class="store-label">Coming soon</span>
+              <span class="store-chip">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                  <path d="M3.61 1.814 13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.33V3.144c0-.52.23-.995.61-1.33Zm10.89 10.893 2.797 2.797-11.09 6.39 8.293-9.187ZM18.145 9.81l2.532 1.46a1.5 1.5 0 0 1 0 2.598l-2.532 1.46-3.038-3.039 3.038-2.48ZM6.207 1.906l11.09 6.39-2.797 2.797-8.293-9.187Z"/>
+                </svg>
+                Google Play
+              </span>
+              <span class="store-chip">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-1.01 2.97 1.07.08 2.16-.54 2.83-1.35Z"/>
+                </svg>
+                App Store
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE KEYBOARD DEMO -->
+        <div class="hero-demo">
+          <div class="demo-controls" role="group" aria-label="Visualizer style">
+            <span class="demo-label">Voice visualizer:</span>
+            <div class="segmented" id="viz-tabs">
+              <button type="button" class="seg-btn is-active" data-viz="dots">Dot matrix</button>
+              <button type="button" class="seg-btn" data-viz="wave">Wave</button>
+              <button type="button" class="seg-btn" data-viz="glow">Glow</button>
+            </div>
+          </div>
+
+          <div class="phone-card">
+            <!-- Demo chat field -->
+            <div class="chat-preview">
+              <div class="chat-header">
+                <span class="chat-dot"></span>
+                <span class="chat-title">Interactive Preview · Try holding "Hold to talk" or tapping keys</span>
+              </div>
+              <div class="chat-input-wrap">
+                <div id="demo-editor" class="demo-editor" aria-live="polite">Esok kita jumpa dekat office pukul 10 pagi, bring the design deck sekali.</div>
+              </div>
+            </div>
+
+            <!-- Actual Papankunci Keyboard Surface -->
+            <div class="pk-keyboard" id="pk-keyboard">
+              <div class="pk-toolbar">
+                <div class="pk-voice-pill" id="pk-voice-pill">
+                  <canvas id="viz-canvas" width="460" height="44" aria-label="Voice bar animation preview"></canvas>
+                </div>
+                <button type="button" id="talk-btn" class="pk-talk-btn">Hold to talk</button>
+              </div>
+
+              <div class="pk-rows" id="pk-rows">
+                <!-- Populated & interactive via app.js, with static fallback -->
+                <div class="pk-row">
+                  <button type="button" class="pk-key" data-key="q">q</button>
+                  <button type="button" class="pk-key" data-key="w">w</button>
+                  <button type="button" class="pk-key" data-key="e">e</button>
+                  <button type="button" class="pk-key" data-key="r">r</button>
+                  <button type="button" class="pk-key" data-key="t">t</button>
+                  <button type="button" class="pk-key" data-key="y">y</button>
+                  <button type="button" class="pk-key" data-key="u">u</button>
+                  <button type="button" class="pk-key" data-key="i">i</button>
+                  <button type="button" class="pk-key" data-key="o">o</button>
+                  <button type="button" class="pk-key" data-key="p">p</button>
+                </div>
+                <div class="pk-row pk-row-home">
+                  <button type="button" class="pk-key" data-key="a">a</button>
+                  <button type="button" class="pk-key" data-key="s">s</button>
+                  <button type="button" class="pk-key" data-key="d">d</button>
+                  <button type="button" class="pk-key" data-key="f">f</button>
+                  <button type="button" class="pk-key" data-key="g">g</button>
+                  <button type="button" class="pk-key" data-key="h">h</button>
+                  <button type="button" class="pk-key" data-key="j">j</button>
+                  <button type="button" class="pk-key" data-key="k">k</button>
+                  <button type="button" class="pk-key" data-key="l">l</button>
+                </div>
+                <div class="pk-row">
+                  <button type="button" class="pk-key pk-key-special pk-key-wide" data-action="shift" aria-label="Shift">⇧</button>
+                  <button type="button" class="pk-key" data-key="z">z</button>
+                  <button type="button" class="pk-key" data-key="x">x</button>
+                  <button type="button" class="pk-key" data-key="c">c</button>
+                  <button type="button" class="pk-key" data-key="v">v</button>
+                  <button type="button" class="pk-key" data-key="b">b</button>
+                  <button type="button" class="pk-key" data-key="n">n</button>
+                  <button type="button" class="pk-key" data-key="m">m</button>
+                  <button type="button" class="pk-key pk-key-special pk-key-wide" data-action="backspace" aria-label="Backspace">⌫</button>
+                </div>
+                <div class="pk-row">
+                  <button type="button" class="pk-key pk-key-special pk-key-sym" data-action="symbols">?123</button>
+                  <button type="button" class="pk-key pk-key-special pk-key-emoji" data-key="😀" aria-label="Emoji">😀</button>
+                  <button type="button" class="pk-key" data-key=",">,</button>
+                  <button type="button" class="pk-key pk-key-space" data-key=" " aria-label="Space"><span></span></button>
+                  <button type="button" class="pk-key" data-key=".">.</button>
+                  <button type="button" class="pk-key pk-key-special pk-key-enter" data-key="&#10;" aria-label="Enter">↵</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="demo-caption">
+            Voice lives in the top bar so your keyboard stays a familiar four-row keyboard.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 PILLARS -->
+    <section class="pillars-strip">
+      <div class="container pillars-grid">
+        <div class="pillar">
+          <div class="pillar-icon">🔒</div>
+          <div>
+            <h3>Zero Cloud Audio</h3>
+            <p>Speech recognition runs locally on your CPU via <code>sherpa-onnx</code>. No servers, no voice telemetry, works in airplane mode.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🇲🇾</div>
+          <div>
+            <h3>Malay + English Code-Switching</h3>
+            <p>Built around <strong>Scicom Tiny Malaysian STT</strong> so natural Bahasa Melayu and English sentences transcribe smoothly together.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">⚡</div>
+          <div>
+            <h3>No Background Battery Drain</h3>
+            <p>Decodes only while you hold the button. Zero always-on microphone listening or background wake locks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES BENTO -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Built for Everyday Typing</span>
+          <h2>A complete keyboard first. A voice powerhouse second.</h2>
+          <p>Every detail is crafted to feel as fast and dependable as Gboard, with local voice and customizable visuals built right into the top strip.</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Push to talk & Live words -->
+          <article class="bento-card bento-span-2">
+            <div class="bento-tag">Two Dictation Modes</div>
+            <h3>Push-to-Talk accuracy or Live streaming words</h3>
+            <p>
+              <strong>Push-to-talk</strong> (default) records while held up to 30 seconds and transcribes the full utterance with high-accuracy v6 weights (<strong>WER 9.6</strong>). Prefer seeing words land as you speak? Switch to <strong>Live words</strong> for 320 ms streaming partials (~425 ms latency).
+            </p>
+            <div class="mode-compare">
+              <div class="mode-pill">
+                <span class="mode-title">Push to talk</span>
+                <span class="mode-stat">WER 9.6 · Whole-clip</span>
+              </div>
+              <div class="mode-pill">
+                <span class="mode-title">Live words</span>
+                <span class="mode-stat">320 ms chunks · ~425 ms latency</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Visualizers -->
+          <article class="bento-card">
+            <div class="bento-tag">3 Custom Visualizers</div>
+            <h3>Dot matrix, Wave &amp; Glow</h3>
+            <p>
+              Pick dancing dots, a pulsing sound wave, or a 4-colour breathing inner border glow. Each style saves its own custom foreground and background hex colours.
+            </p>
+            <div class="swatch-row" aria-hidden="true">
+              <span class="swatch" style="background:#34B7F1"></span>
+              <span class="swatch" style="background:#0EA0FF"></span>
+              <span class="swatch" style="background:#10B981"></span>
+              <span class="swatch" style="background:#16181D; border:1px solid #3C4043"></span>
+            </div>
+          </article>
+
+          <!-- Emoji Picker -->
+          <article class="bento-card">
+            <div class="bento-tag">410 Emoji + Recents</div>
+            <h3>Built-in Emoji Picker</h3>
+            <p>
+              Nine categories with bottom category tabs, swipe-with-dots paging, and a <strong>Recents</strong> tab first so your favourite emoji are always one tap away.
+            </p>
+            <div class="emoji-strip" aria-hidden="true">
+              <span>😀</span><span>😂</span><span>🙌</span><span>🔥</span><span>✨</span><span>🇲🇾</span><span>👍</span><span>🎉</span>
+            </div>
+          </article>
+
+          <!-- Symbols & Long-press -->
+          <article class="bento-card bento-span-2">
+            <div class="bento-tag">Full Symbols &amp; Long-Press Alternates</div>
+            <h3>Every currency, math operator, bracket, and dash under your thumb</h3>
+            <p>
+              Tap <code>?123</code> for the dedicated symbols layout. Keys marked with a subtle dot reveal rich long-press popups—hold and slide to type currencies, typographic dashes, curly quotes, and math symbols.
+            </p>
+            <div class="alt-chips" aria-label="Sample long-press symbol alternates">
+              <div class="alt-chip"><code>$</code> <span>→ € £ ¥ ¢ ₹ ₩</span></div>
+              <div class="alt-chip"><code>*</code> <span>→ × ÷ √ π ∞</span></div>
+              <div class="alt-chip"><code>%</code> <span>→ ‰ ° ≈ ≠ ≤ ≥</span></div>
+              <div class="alt-chip"><code>-</code> <span>→ _ – —</span></div>
+              <div class="alt-chip"><code>( )</code> <span>→ [ { / ] }</span></div>
+              <div class="alt-chip"><code>.</code> <span>→ … •</span></div>
+            </div>
+          </article>
+
+          <!-- Personal Words -->
+          <article class="bento-card">
+            <div class="bento-tag">Personal Dictionary</div>
+            <h3>Custom <code>heard → written</code> rewrites</h3>
+            <p>
+              Teach Papankunci names, brands, or local terms small models mishear. Whole-word, case-insensitive rewrites apply automatically to both push-to-talk and live partials.
+            </p>
+            <div class="rewrite-list">
+              <div class="rewrite-item"><span class="bad">Omachi</span> <span class="arr">→</span> <span class="good">Omarchy</span></div>
+              <div class="rewrite-item"><span class="bad">papan kunci</span> <span class="arr">→</span> <span class="good">Papankunci</span></div>
+            </div>
+          </article>
+
+          <!-- Dark Mode -->
+          <article class="bento-card">
+            <div class="bento-tag">Adaptive Aesthetics</div>
+            <h3>Light, Dark &amp; System Themes</h3>
+            <p>
+              Follows Android's night mode automatically or switches manually in one tap—crafted with balanced charcoal depth so key borders stay crisp in the dark.
+            </p>
+          </article>
+
+          <!-- Fast & Accessible -->
+          <article class="bento-card">
+            <div class="bento-tag">Responsive &amp; Accessible</div>
+            <h3>Multi-touch, Haptics &amp; TalkBack</h3>
+            <p>
+              Independent finger tracking for fast overlapping taps, haptic feedback, magnified letter popups, repeating backspace, smart Enter actions (<em>Search / Send / Go</em>), and full TalkBack virtual accessibility nodes.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- USE CASES -->
+    <section id="use-cases" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Real-World Use Cases</span>
+          <h2>Built for moments when typing is hard—and voice notes aren't ideal.</h2>
+          <p>Speak naturally at your own pace, while your recipient or AI agent gets crisp, readable text immediately.</p>
+        </div>
+
+        <div class="usecases-grid">
+          <article class="usecase-card">
+            <div class="usecase-media">
+              <img src="./assets/usecase-driving.jpg" alt="Replying with instant readable text from a car mount instead of sending a voice note" loading="lazy" width="960" height="540" />
+            </div>
+            <div class="usecase-body">
+              <span class="bento-tag">While Driving</span>
+              <h3>Send text they can read at a glance—not a voice note.</h3>
+              <p>
+                Sending an audio voice note forces the other person to find earphones or wait for privacy to play it. Just press <strong>Hold to talk</strong> while driving and speak normally: Papankunci converts your speech into instant, readable text with zero loss of context.
+              </p>
+            </div>
+          </article>
+
+          <article class="usecase-card">
+            <div class="usecase-media">
+              <img src="./assets/usecase-onthego.jpg" alt="Speaking naturally on the go to an AI agent, email reply, and chat comment" loading="lazy" width="960" height="540" />
+            </div>
+            <div class="usecase-body">
+              <span class="bento-tag">On the Go</span>
+              <h3>Ramble naturally to your AI agent, emails, or comments.</h3>
+              <p>
+                Thumb-typing long context while walking slows down your train of thought. Talk freely to your coding or chat agent, draft quick email replies, or write detailed comments—speaking at full speed while Papankunci types straight into any app.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CURATED LOCAL MODELS -->
+    <section id="models" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Curated On-Device Models</span>
+          <h2>Pick the local speech model that fits your language and phone.</h2>
+          <p>
+            Papankunci stays ~58 MB on install and curates small, locally capable speech models right inside Settings. Download one or keep several on your device—switch anytime without deleting weights.
+          </p>
+        </div>
+
+        <div class="models-grid">
+          <!-- Scicom v6 -->
+          <div class="app-model-card is-selected">
+            <div class="amc-top">
+              <div>
+                <h3>Scicom Tiny Malaysian STT</h3>
+                <p>Malay &amp; English code-switching · cool on phone</p>
+              </div>
+              <span class="amc-radio is-checked" aria-hidden="true"></span>
+            </div>
+            <div class="amc-bottom">
+              <span class="amc-meta">v6 · ~52 MB · WER 9.6</span>
+              <span class="amc-pill amc-pill-active">Default · Malay/EN</span>
+            </div>
+          </div>
+
+          <!-- Moonshine Tiny -->
+          <div class="app-model-card">
+            <div class="amc-top">
+              <div>
+                <h3>Moonshine Tiny EN</h3>
+                <p>Ultra-light 34M English edge model · coolest &amp; fastest</p>
+              </div>
+              <span class="amc-radio" aria-hidden="true"></span>
+            </div>
+            <div class="amc-bottom">
+              <span class="amc-meta">INT8 · ~124 MB · MIT</span>
+              <span class="amc-pill">1-Tap Download</span>
+            </div>
+          </div>
+
+          <!-- VoxNexus 24M -->
+          <div class="app-model-card">
+            <div class="amc-top">
+              <div>
+                <h3>VoxNexus 24M</h3>
+                <p>Ultra-compact English Zipformer2 · gated HF repo support</p>
+              </div>
+              <span class="amc-radio" aria-hidden="true"></span>
+            </div>
+            <div class="amc-bottom">
+              <span class="amc-meta">INT8 · ~30 MB · HF Auth</span>
+              <span class="amc-pill">HF Token Ready</span>
+            </div>
+          </div>
+
+          <!-- Cohere Transcribe 2.0 Nano -->
+          <div class="app-model-card">
+            <div class="amc-top">
+              <div>
+                <h3>Cohere Transcribe 2.0 Nano</h3>
+                <p>High-accuracy 450M English · auto-punctuated · runs warmer</p>
+              </div>
+              <span class="amc-radio" aria-hidden="true"></span>
+            </div>
+            <div class="amc-bottom">
+              <span class="amc-meta">INT4 · ~458 MB · Apache-2.0</span>
+              <span class="amc-pill">1-Tap Download</span>
+            </div>
+          </div>
+
+          <!-- Qwen3-ASR 0.6B -->
+          <div class="app-model-card">
+            <div class="amc-top">
+              <div>
+                <h3>Qwen3-ASR 0.6B</h3>
+                <p>Broad multilingual (Malay, English &amp; more) · runs warmer</p>
+              </div>
+              <span class="amc-radio" aria-hidden="true"></span>
+            </div>
+            <div class="amc-bottom">
+              <span class="amc-meta">INT8 · ~600+ MB · Auto LID</span>
+              <span class="amc-pill">1-Tap Download</span>
+            </div>
+          </div>
+
+          <!-- Streaming 320ms -->
+          <div class="app-model-card">
+            <div class="amc-top">
+              <div>
+                <h3>Scicom Streaming (320 ms)</h3>
+                <p>Real-time live partials for Malay &amp; English · cool on phone</p>
+              </div>
+              <span class="amc-radio" aria-hidden="true"></span>
+            </div>
+            <div class="amc-bottom">
+              <span class="amc-meta">320 ms · ~52 MB · Live Mode</span>
+              <span class="amc-pill">Live Words</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPTIONAL AI POLISH INTERACTIVE DEMO -->
+    <section id="ai-polish" class="section section-alt">
+      <div class="container polish-grid">
+        <div class="polish-copy">
+          <span class="eyebrow">Optional Bring-Your-Own-Key AI Polish</span>
+          <h2>Clean up grammar without losing your Manglish voice.</h2>
+          <p>
+            Save your own OpenAI API key in Settings (stored in a private, backup-excluded preferences file) to unlock the <strong>✦ polish key</strong> and optional auto-polish after dictation.
+          </p>
+          <ul class="check-list">
+            <li><strong>Text only, never audio:</strong> Speech is transcribed offline first; only text is sent when you ask to polish.</li>
+            <li><strong>Keeps your language:</strong> Malay stays Malay, English stays English, and Manglish stays natural—never forcibly translated.</li>
+            <li><strong>Non-destructive:</strong> Suggestions appear in the voice bar with <strong>Apply</strong> and <strong>×</strong>; it never overwrites your words without permission.</li>
+          </ul>
+        </div>
+
+        <div class="polish-demo-card">
+          <div class="polish-header">
+            <span class="polish-eyebrow">Writing tone</span>
+            <div class="segmented" id="polish-tabs" role="group" aria-label="Writing tone">
+              <button type="button" class="seg-btn is-active" data-style="natural">Natural</button>
+              <button type="button" class="seg-btn" data-style="formal">Formal</button>
+              <button type="button" class="seg-btn" data-style="casual">Casual</button>
+            </div>
+          </div>
+
+          <div class="polish-input-surface" id="polish-input-surface">
+            <div class="polish-surface-head">
+              <span class="polish-tag" id="polish-input-tag">Dictated input</span>
+            </div>
+            <p class="polish-raw" id="polish-raw">nanti i send balik report tu lepas lunch ok sorry lambat sikit sebab tadi meeting drag</p>
+          </div>
+
+          <div class="polish-suggestion-card" id="polish-toolbar-mock">
+            <div class="polish-surface-head">
+              <span class="polish-tag polish-tag-brand"><span class="sparkle-icon" aria-hidden="true">✦</span> Suggested rewrite</span>
+              <span class="polish-tone-pill" id="polish-tone-pill">Natural</span>
+            </div>
+
+            <p class="polish-output-text" id="polish-output">Nanti I send balik report tu lepas lunch, okay? Sorry lambat sikit sebab tadi meeting drag.</p>
+
+            <div class="polish-actions-bar">
+              <span class="polish-status" id="polish-status">Text-only · keeps your language</span>
+              <div class="polish-btn-group">
+                <button type="button" class="polish-dismiss-btn" id="polish-dismiss-btn" aria-label="Keep original">Keep original</button>
+                <button type="button" class="polish-apply-btn" id="polish-apply-btn">Apply</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTALL & DOWNLOAD -->
+    <section id="install" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Get Started in 60 Seconds</span>
+          <h2>Sideload from GitHub today.</h2>
+          <p>Open-source under Apache-2.0. Free to download, inspect, or build from source yourself.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3>Download the APK</h3>
+            <p>Grab <code>papankunci-v0.1.0-debug.apk</code> from GitHub on your Android 11+ phone and allow <em>Install unknown apps</em> if prompted.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3>Enable Papankunci</h3>
+            <p>Open the Papankunci app once, enable it under Android's <em>On-screen keyboard</em> settings, and allow microphone access.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3>Download a Voice Model</h3>
+            <p>Pick your preferred local model in Settings, tap <strong>Download</strong> once, and switch to Papankunci in any text field.</p>
+          </div>
+        </div>
+
+        <div class="download-banner">
+          <div class="download-banner-copy">
+            <h3>Ready to try local voice typing?</h3>
+            <p>Android 11 (API 30) to Android 16 (API 36) · <code>arm64-v8a</code> &amp; <code>armeabi-v7a</code> · ~58 MB APK</p>
+          </div>
+          <div class="download-banner-actions">
+            <a href="https://github.com/nurfaizfoat/papankunci/raw/main/releases/papankunci-v0.1.0-debug.apk" class="btn btn-primary btn-lg">
+              Download APK (v0.1.0)
+            </a>
+            <a href="https://github.com/nurfaizfoat/papankunci" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">
+              Star on GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="./assets/icon.png" alt="Papankunci icon" width="28" height="28" />
+          <span><strong>Papankunci</strong> · Apache-2.0 Open Source</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/nurfaizfoat/papankunci" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/nurfaizfoat/papankunci/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+          <a href="https://nurfaizfoat.com" target="_blank" rel="noopener">By Nurfaiz Foat</a>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer" aria-label="Open-weight model licensing and disclaimer">
+        <p>
+          <strong>Open-Weight Model Licensing &amp; Commercial Use Notice:</strong>
+          Papankunci (<a href="https://github.com/nurfaizfoat/papankunci/blob/main/LICENSE" target="_blank" rel="noopener">Apache-2.0</a>) and its inference runtime <code>sherpa-onnx</code> (Apache-2.0) do not bundle speech weights inside the APK; models are downloaded directly from Hugging Face onto your device by user request.
+          <strong>Scicom Tiny Malaysian STT</strong>, <strong>Cohere Transcribe 2.0 Nano</strong>, and <strong>Qwen3-ASR 0.6B</strong> are released under <strong>Apache-2.0</strong>, and <strong>Moonshine Tiny EN</strong> under <strong>MIT</strong>—permissive licenses that permit both personal and commercial use without breaching upstream commercialization terms.
+          <strong>VoxNexus 24M</strong> is governed by the <em>VoxNexus ASR Community License 1.0</em> (free for personal/non-commercial use; commercial production use requires free registration and attribution with VoxNexus, and users download it directly via their own Hugging Face token after accepting its terms).
+        </p>
+        <p>
+          Papankunci is an independent open-source project and is not affiliated with or endorsed by Scicom, Useful Sensors, VoxNexus, Cohere, Alibaba/Qwen, or OpenAI. Users and organisations are responsible for reviewing and complying with each upstream model's license for their specific deployment.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js?v=5"></script>
+</body>
+</html>
