@@ -34,9 +34,13 @@
   var voicePill = document.getElementById("pk-voice-pill");
   var ctx = canvas ? canvas.getContext("2d") : null;
 
-  // Offscreen buffer for Glow's PorterDuff.Mode.DST_IN radial beam masking
-  var glowLayer = document.createElement("canvas");
-  var glowCtx = glowLayer.getContext("2d");
+  var previewDotsCanvas = document.getElementById("viz-preview-dots");
+  var previewDotsCtx = previewDotsCanvas ? previewDotsCanvas.getContext("2d") : null;
+  var previewWaveCanvas = document.getElementById("viz-preview-wave");
+  var previewWaveCtx = previewWaveCanvas ? previewWaveCanvas.getContext("2d") : null;
+  var previewGlowCanvas = document.getElementById("viz-preview-glow");
+  var previewGlowCtx = previewGlowCanvas ? previewGlowCanvas.getContext("2d") : null;
+  var panelVisualizers = document.getElementById("panel-visualizers");
 
   var vizMode = "dots"; // 'dots' | 'wave' | 'glow'
   var userHolding = false;
@@ -173,10 +177,16 @@
     { cycles: 2.40, speed: 0.62, offset: 3.10, weight: 0.60 },
     { cycles: 3.30, speed: 1.05, offset: 4.20, weight: 0.35 }
   ];
-  var waveLevels = [0, 0, 0];
-  var wavePhases = [0, 0, 0];
-  var waveSettling = false;
-  var waveSettleProgress = 0;
+  function createWaveState() {
+    return {
+      levels: [0, 0, 0],
+      phases: [0, 0, 0],
+      settling: false,
+      settleProgress: 0
+    };
+  }
+  var heroWaveState = createWaveState();
+  var previewWaveState = createWaveState();
 
   function waveShape(u, phase) {
     var total = 0;
@@ -233,7 +243,7 @@
     return g;
   }
 
-  function drawWaveKey(c, w, h, dpr, delta, recording, inputLevel) {
+  function drawWaveKey(c, w, h, dpr, delta, recording, inputLevel, state) {
     var insetX = 2 * dpr;
     var top = 2 * dpr;
     var bottom = h - 2 * dpr;
@@ -248,27 +258,27 @@
       for (var i = 0; i < waveLayers.length; i++) {
         var layer = waveLayers[i];
         var ease = 1 - Math.exp(-delta * layer.attack);
-        waveLevels[i] += (inputLevel - waveLevels[i]) * ease;
-        var resp = clamp(waveLevels[i] * layer.gain, 0, 1);
-        wavePhases[i] += delta * (WAVE_PHASE_BASE + WAVE_PHASE_RANGE * resp) * layer.speed;
+        state.levels[i] += (inputLevel - state.levels[i]) * ease;
+        var resp = clamp(state.levels[i] * layer.gain, 0, 1);
+        state.phases[i] += delta * (WAVE_PHASE_BASE + WAVE_PHASE_RANGE * resp) * layer.speed;
       }
-    } else if (waveSettling) {
-      waveSettleProgress = Math.min(1, waveSettleProgress + delta / WAVE_SETTLE_SECONDS);
+    } else if (state.settling) {
+      state.settleProgress = Math.min(1, state.settleProgress + delta / WAVE_SETTLE_SECONDS);
       for (var k = 0; k < waveLayers.length; k++) {
-        waveLevels[k] *= Math.exp(-delta * WAVE_DECAY_RATE);
-        wavePhases[k] += delta * WAVE_PHASE_BASE * 0.6 * waveLayers[k].speed;
+        state.levels[k] *= Math.exp(-delta * WAVE_DECAY_RATE);
+        state.phases[k] += delta * WAVE_PHASE_BASE * 0.6 * waveLayers[k].speed;
       }
-      if (waveSettleProgress >= 1) {
-        waveLevels = [0, 0, 0];
-        waveSettling = false;
+      if (state.settleProgress >= 1) {
+        state.levels = [0, 0, 0];
+        state.settling = false;
       }
     } else {
-      waveLevels = [0, 0, 0];
+      state.levels = [0, 0, 0];
     }
 
     var settle = 1;
-    if (waveSettling) {
-      var p = waveSettleProgress;
+    if (state.settling) {
+      var p = state.settleProgress;
       settle = 1 - p * p * (3 - 2 * p);
     }
 
@@ -277,14 +287,14 @@
 
     for (var idx = waveLayers.length - 1; idx >= 0; idx--) {
       var lyr = waveLayers[idx];
-      var responsive = clamp(waveLevels[idx] * lyr.gain, 0, 1);
-      var breath = recording ? 1 + 0.045 * Math.sin(wavePhases[idx] * 0.9 + idx) : 1;
+      var responsive = clamp(state.levels[idx] * lyr.gain, 0, 1);
+      var breath = recording ? 1 + 0.045 * Math.sin(state.phases[idx] * 0.9 + idx) : 1;
       var amplitude = halfHeight * WAVE_MAX_AMPLITUDE * lyr.ampScale * Math.sqrt(responsive) * breath * settle;
       var layerFade = idx === 0 ? 1 : clamp(amplitude / (2 * dpr), 0, 1);
       if (layerFade <= 0) continue;
       var layerAlpha = lyr.alpha * layerFade;
 
-      traceWaveRibbon(c, left, width, centerY, amplitude, wavePhases[idx] + lyr.phaseOffset);
+      traceWaveRibbon(c, left, width, centerY, amplitude, state.phases[idx] + lyr.phaseOffset);
 
       // Soft halo stroke
       c.strokeStyle = makeEdgeFadeGradient(c, left, right, lyr.rgb, layerAlpha * 0.12);
@@ -303,10 +313,19 @@
   }
 
   // Exact Glow state & travelling perimeter beam from KeyboardView.kt
-  var glowLevel = 0;
-  var glowPresence = 0;
-  var glowSweepTime = 0;
-  var glowPulsePhase = 0;
+  function createGlowState() {
+    var layer = document.createElement("canvas");
+    return {
+      level: 0,
+      presence: 0,
+      sweepTime: 0,
+      pulsePhase: 0,
+      layer: layer,
+      ctx: layer.getContext("2d")
+    };
+  }
+  var heroGlowState = createGlowState();
+  var previewGlowState = createGlowState();
 
   // Point on rounded-rect perimeter for fraction 0..1, starting bottom-centre (phase + 0.5)
   function pointOnRoundRect(w, h, r, fraction) {
@@ -367,26 +386,28 @@
     gc.restore();
   }
 
-  function drawGlowKey(c, w, h, dpr, delta, recording, inputLevel) {
+  function drawGlowKey(c, w, h, dpr, delta, recording, inputLevel, state) {
     if (recording) {
-      var rate = inputLevel > glowLevel ? 14 : 5;
-      glowLevel += (inputLevel - glowLevel) * (1 - Math.exp(-delta * rate));
+      var rate = inputLevel > state.level ? 14 : 5;
+      state.level += (inputLevel - state.level) * (1 - Math.exp(-delta * rate));
     } else {
-      glowLevel += (0 - glowLevel) * (1 - Math.exp(-delta * 10));
+      state.level += (0 - state.level) * (1 - Math.exp(-delta * 10));
     }
-    glowLevel = clamp(glowLevel, 0, 1);
-    var response = Math.pow(Math.min(1, glowLevel * 1.5), 0.60);
-    glowPulsePhase += delta * (10.5 + 15.0 * response);
+    state.level = clamp(state.level, 0, 1);
+    var response = Math.pow(Math.min(1, state.level * 1.5), 0.60);
+    state.pulsePhase += delta * (10.5 + 15.0 * response);
 
     var target = recording ? 1 : 0;
     var step = delta / 0.4;
-    glowPresence = target > glowPresence
-      ? Math.min(1, glowPresence + step)
-      : Math.max(0, glowPresence - step);
-    if (recording) glowSweepTime += delta;
+    state.presence = target > state.presence
+      ? Math.min(1, state.presence + step)
+      : Math.max(0, state.presence - step);
+    if (recording) state.sweepTime += delta;
 
-    if (glowPresence <= 0.01) return;
+    if (state.presence <= 0.01) return;
 
+    var glowLayer = state.layer;
+    var glowCtx = state.ctx;
     if (glowLayer.width !== w || glowLayer.height !== h) {
       glowLayer.width = w;
       glowLayer.height = h;
@@ -400,15 +421,15 @@
     var bw = w - inset * 2;
     var bh = h - inset * 2;
 
-    var fraction = ((glowSweepTime / 6) + 0.5) % 1;
+    var fraction = ((state.sweepTime / 6) + 0.5) % 1;
     var origin = pointOnRoundRect(bw, bh, bandRadius, fraction);
     var ox = bx + origin[0];
     var oy = by + origin[1];
 
-    var throb = 0.5 - 0.5 * Math.sin(glowPulsePhase);
+    var throb = 0.5 - 0.5 * Math.sin(state.pulsePhase);
     var pulse = 1 - 0.5 * response * throb;
     var voice = (1 + 1.2 * response) * (0.80 + 0.20 * pulse);
-    var presence = glowPresence * (0.80 + 0.20 * response) * pulse;
+    var presence = state.presence * (0.80 + 0.20 * response) * pulse;
 
     var paletteGrad;
     if (glowCtx.createConicGradient) {
@@ -448,7 +469,7 @@
     var heat = clamp((response - 0.55) / 0.45, 0, 1) * (1 - throb);
     if (heat > 0.01) {
       glowCtx.strokeStyle = "#bfe8ff";
-      glowCtx.globalAlpha = clamp(glowPresence * heat * pulse, 0, 1);
+      glowCtx.globalAlpha = clamp(state.presence * heat * pulse, 0, 1);
       glowCtx.lineWidth = 2.2 * dpr * voice;
       strokeRoundRect(glowCtx, bx, by, bw, bh, bandRadius);
     }
@@ -505,13 +526,13 @@
       var btn = e.target.closest("[data-viz]");
       if (!btn) return;
       vizMode = btn.getAttribute("data-viz");
-      if (vizMode !== "wave") waveSettling = false;
-      if (vizMode !== "glow") glowLevel = 0;
+      if (vizMode !== "wave") heroWaveState.settling = false;
+      if (vizMode !== "glow") heroGlowState.level = 0;
       // Play a 2.6s voice sample whenever switching styles so user sees both motion & idle settle
       previewUntilMs = performance.now() + 2600;
       if (vizMode === "glow") {
-        glowSweepTime = 0;
-        glowPulsePhase = 0;
+        heroGlowState.sweepTime = 0;
+        heroGlowState.pulsePhase = 0;
       }
       Array.prototype.forEach.call(vizTabs.querySelectorAll(".seg-btn"), function (b) {
         b.classList.toggle("is-active", b === btn);
@@ -569,11 +590,11 @@
   function startTalking() {
     if (userHolding) return;
     userHolding = true;
-    waveSettling = false;
-    waveSettleProgress = 0;
-    if (vizMode === "glow" && glowPresence <= 0.01) {
-      glowSweepTime = 0;
-      glowPulsePhase = 0;
+    heroWaveState.settling = false;
+    heroWaveState.settleProgress = 0;
+    if (vizMode === "glow" && heroGlowState.presence <= 0.01) {
+      heroGlowState.sweepTime = 0;
+      heroGlowState.pulsePhase = 0;
     }
     if (talkBtn) {
       talkBtn.classList.add("is-listening");
@@ -611,17 +632,25 @@
     });
   }
 
-  function syncCanvasSize() {
-    if (!canvas) return;
+  function syncSingleCanvas(el) {
+    if (!el) return;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var rect = canvas.getBoundingClientRect();
+    var rect = el.getBoundingClientRect();
+    if (rect.width < 10 || rect.height < 10) return;
     var w = Math.max(200, Math.round(rect.width * dpr));
     var h = Math.max(36, Math.round(rect.height * dpr));
-    if (canvas.width !== w || canvas.height !== h) {
-      canvas.width = w;
-      canvas.height = h;
+    if (el.width !== w || el.height !== h) {
+      el.width = w;
+      el.height = h;
       cachedCols = -1;
     }
+  }
+
+  function syncCanvasSize() {
+    syncSingleCanvas(canvas);
+    syncSingleCanvas(previewDotsCanvas);
+    syncSingleCanvas(previewWaveCanvas);
+    syncSingleCanvas(previewGlowCanvas);
   }
   window.addEventListener("resize", syncCanvasSize);
   syncCanvasSize();
@@ -636,9 +665,9 @@
 
     var recording = userHolding || ts < previewUntilMs;
     if (wasRecording && !recording) {
-      if (vizMode === "wave" && (waveLevels[0] > 0.01 || waveLevels[1] > 0.01 || waveLevels[2] > 0.01)) {
-        waveSettling = true;
-        waveSettleProgress = 0;
+      if (vizMode === "wave" && (heroWaveState.levels[0] > 0.01 || heroWaveState.levels[1] > 0.01 || heroWaveState.levels[2] > 0.01)) {
+        heroWaveState.settling = true;
+        heroWaveState.settleProgress = 0;
       }
     }
     wasRecording = recording;
@@ -661,9 +690,30 @@
     if (vizMode === "dots") {
       drawMatrixKey(ctx, w, h, dpr, inputLevel, timeSec);
     } else if (vizMode === "wave") {
-      drawWaveKey(ctx, w, h, dpr, delta, recording, inputLevel);
+      drawWaveKey(ctx, w, h, dpr, delta, recording, inputLevel, heroWaveState);
     } else if (vizMode === "glow") {
-      drawGlowKey(ctx, w, h, dpr, delta, recording, inputLevel);
+      drawGlowKey(ctx, w, h, dpr, delta, recording, inputLevel, heroGlowState);
+    }
+
+    // Live animated previews in the Voice Visualizers tab
+    if (panelVisualizers && !panelVisualizers.hasAttribute("hidden")) {
+      syncSingleCanvas(previewDotsCanvas);
+      syncSingleCanvas(previewWaveCanvas);
+      syncSingleCanvas(previewGlowCanvas);
+
+      var previewLevel = simulatedVoiceLevel(timeSec);
+      if (previewDotsCtx && previewDotsCanvas) {
+        previewDotsCtx.clearRect(0, 0, previewDotsCanvas.width, previewDotsCanvas.height);
+        drawMatrixKey(previewDotsCtx, previewDotsCanvas.width, previewDotsCanvas.height, dpr, previewLevel, timeSec);
+      }
+      if (previewWaveCtx && previewWaveCanvas) {
+        previewWaveCtx.clearRect(0, 0, previewWaveCanvas.width, previewWaveCanvas.height);
+        drawWaveKey(previewWaveCtx, previewWaveCanvas.width, previewWaveCanvas.height, dpr, delta, true, simulatedVoiceLevel(timeSec + 0.35), previewWaveState);
+      }
+      if (previewGlowCtx && previewGlowCanvas) {
+        previewGlowCtx.clearRect(0, 0, previewGlowCanvas.width, previewGlowCanvas.height);
+        drawGlowKey(previewGlowCtx, previewGlowCanvas.width, previewGlowCanvas.height, dpr, delta, true, simulatedVoiceLevel(timeSec + 0.7), previewGlowState);
+      }
     }
 
     requestAnimationFrame(renderFrame);
@@ -846,6 +896,69 @@
     polishDismiss.addEventListener("click", function () {
       resetInputToRaw();
       polishStatus.textContent = "Kept your original dictated words";
+    });
+  }
+
+  // =========================================================================
+  // 5. Tabbed Feature Spotlight
+  // =========================================================================
+  var featureTabs = document.getElementById("feature-tabs");
+  if (featureTabs) {
+    var tabButtons = Array.prototype.slice.call(featureTabs.querySelectorAll("[data-feature]"));
+    function activateFeature(key) {
+      tabButtons.forEach(function (btn) {
+        var active = btn.getAttribute("data-feature") === key;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+        var panelId = btn.getAttribute("aria-controls");
+        var panel = panelId ? document.getElementById(panelId) : null;
+        if (panel) {
+          panel.classList.toggle("is-active", active);
+          if (active) {
+            panel.removeAttribute("hidden");
+          } else {
+            panel.setAttribute("hidden", "");
+          }
+        }
+      });
+    }
+
+    featureTabs.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-feature]");
+      if (!btn) return;
+      activateFeature(btn.getAttribute("data-feature"));
+    });
+  }
+
+  // =========================================================================
+  // 6. Interactive Curated Local Model Card Selection
+  // =========================================================================
+  var modelsGrid = document.getElementById("models-grid");
+  if (modelsGrid) {
+    var modelCards = Array.prototype.slice.call(modelsGrid.querySelectorAll(".app-model-card"));
+    function selectModelCard(targetCard) {
+      modelCards.forEach(function (card) {
+        var selected = card === targetCard;
+        card.classList.toggle("is-selected", selected);
+        card.setAttribute("aria-pressed", selected ? "true" : "false");
+        var radio = card.querySelector(".amc-radio");
+        if (radio) radio.classList.toggle("is-checked", selected);
+        var pill = card.querySelector(".amc-pill");
+        if (pill) pill.classList.toggle("amc-pill-active", selected);
+      });
+    }
+
+    modelsGrid.addEventListener("click", function (e) {
+      var card = e.target.closest(".app-model-card");
+      if (card) selectModelCard(card);
+    });
+
+    modelsGrid.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var card = e.target.closest(".app-model-card");
+      if (!card) return;
+      e.preventDefault();
+      selectModelCard(card);
     });
   }
 })();
