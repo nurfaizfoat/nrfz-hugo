@@ -1,0 +1,22 @@
+{
+  "name": "Papankunci — On-Device Voice Keyboard",
+  "short_name": "Papankunci",
+  "description": "An open-source Android keyboard that types what you say in Malaysian Malay/English code-switching, 100% offline on your phone via sherpa-onnx.",
+  "start_url": "/papankunci/",
+  "scope": "/papankunci/",
+  "display": "standalone",
+  "background_color": "#FBF8F3",
+  "theme_color": "#1F4E3D",
+  "icons": [
+    {
+      "src": "/papankunci/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/papankunci/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
